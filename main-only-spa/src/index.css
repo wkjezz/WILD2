@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* ========= Base + Pastel Y2K Palette ========= */
+@layer base {
+  :root{
+    --y2k-blue:   #4f9dff;
+    --y2k-pink:   #ff7ad9;
+    --y2k-purple: #ad86ff;
+    --y2k-mint:   #70f0e1;
+
+    /* Pastel surfaces (slightly deeper than before) */
+    --surface-0:  #eef2ff; /* page */
+    --surface-1:  #f1e8ff; /* header/menu band */
+    --surface-2:  #e7efff; /* panels base */
+
+    /* Borders */
+    --border-1:   #b5c3ff;
+    --border-2:   #d6b6ff;
+
+    /* Ink */
+    --ink:        #18142c;
+    --muted:      #4d4a67;
+  }
+
+  /* Pastel background haze — stronger, less plain white on sides */
+  body{
+    @apply min-h-dvh antialiased;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 700px at -10% -20%, color-mix(in srgb, var(--y2k-blue) 28%, #ffffff 72%) 0, transparent 62%),
+      radial-gradient(1200px 700px at 120% -10%, color-mix(in srgb, var(--y2k-pink) 28%, #ffffff 72%) 0, transparent 62%),
+      radial-gradient(1200px 700px at 50% 120%, color-mix(in srgb, var(--y2k-purple) 24%, #ffffff 76%) 0, transparent 62%),
+      var(--surface-0);
+  }
+
+  a{ color: color-mix(in srgb, var(--y2k-blue) 80%, #000 10%); }
+  a:hover{ color: color-mix(in srgb, var(--y2k-purple) 80%, #000 10%); }
+}
+
+/* ========= Components ========= */
+@layer components {
+  /* App rows: header, menu, content, footer */
+  .page{ @apply grid min-h-dvh grid-rows-[auto,auto,1fr,auto]; }
+
+  /* Header — pastel chrome, slim */
+  .header{
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--surface-1) 65%, var(--y2k-blue) 35%),
+        color-mix(in srgb, var(--surface-1) 75%, var(--y2k-purple) 25%));
+    border-bottom: 1px solid var(--border-1);
+    text-shadow: 0 1px 0 rgba(255,255,255,.6);
+    @apply text-center font-semibold tracking-wide;
+  }
+  .header-inner{ @apply mx-auto max-w-6xl w-full px-4 py-1.5; }
+
+  /* Super-slim nav bar (hard height cap) */
+  .menu{
+    height: 36px;
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--surface-1) 65%, var(--y2k-pink) 35%),
+        color-mix(in srgb, var(--surface-1) 78%, var(--y2k-blue) 22%));
+    border-bottom: 1px solid var(--border-1);
+    overflow: hidden;
+  }
+  .menu-inner{
+    height: 100%;
+    @apply mx-auto max-w-6xl w-full px-2;
+    display:flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:0; line-height:1;
+  }
+
+  /* Glitter-gel buttons (no glow) */
+  .nav-btn{
+    position: relative;
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:.30rem .76rem; line-height:1;
+    font-weight:800; letter-spacing:.02em; text-transform:uppercase; font-size:.78rem;
+    color:#101014; border-radius:9999px; margin:0;
+    border:1px solid color-mix(in srgb, var(--y2k-purple) 45%, #fff 55%);
+    background:
+      radial-gradient(120% 180% at 15% 10%, rgba(255,255,255,.55), rgba(255,255,255,0) 45%),
+      radial-gradient(140% 200% at 85% 20%, rgba(255,255,255,.32), rgba(255,255,255,0) 55%),
+      linear-gradient(180deg, rgba(255,255,255,.58), rgba(255,255,255,.18) 55%, rgba(0,0,0,.03)),
+      linear-gradient(135deg, var(--y2k-pink) 0%, var(--y2k-mint) 45%, var(--y2k-purple) 85%);
+    box-shadow: inset 0 -2px 8px rgba(0,0,0,.08), inset 0 2px 12px rgba(255,255,255,.55);
+    transition: transform .08s ease, filter .12s ease;
+    text-shadow: 0 1px 0 rgba(255,255,255,.8);
+  }
+  .nav-btn:hover{ transform: translateY(-1px); filter:saturate(1.1) contrast(1.02); }
+  .nav-btn:active{ transform: translateY(0); }
+  .nav-btn:focus-visible{
+    outline:0;
+    box-shadow:0 0 0 2px white, 0 0 0 4px color-mix(in srgb, var(--y2k-blue) 60%, var(--y2k-pink) 40%);
+  }
+
+  /* Content wrapper — trimmed vertical whitespace */
+  .content{
+    @apply mx-auto max-w-6xl w-full px-4;
+    padding-top: 6px;     /* tighter than before */
+    padding-bottom: 10px; /* tighter than before */
+  }
+
+  /* Two columns: MAIN + 320px AD RAIL */
+  .content-grid{
+    gap: 14px;                               /* slightly tighter gap */
+    display: grid; grid-template-columns: 1fr 320px;
+  }
+  @media (max-width: 900px){ .content-grid{ grid-template-columns: 1fr; } }
+
+  /* Panels — BOLDER pastel without glare */
+  .panel{
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--surface-2) 35%, var(--y2k-blue) 65%),
+        color-mix(in srgb, var(--surface-2) 45%, var(--y2k-purple) 55%));
+    border:1px solid color-mix(in srgb, var(--border-1) 55%, var(--border-2) 45%);
+    border-radius:20px;
+    box-shadow: 0 6px 18px rgba(109,122,200,.18);
+    @apply p-6;
+  }
+  /* Slightly different tint for the rail to avoid looking washed out */
+  .panel--rail{
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--surface-2) 30%, var(--y2k-blue) 55%),
+        color-mix(in srgb, var(--surface-2) 40%, var(--y2k-pink) 60%));
+  }
+
+  .panel h1,.panel h2,.panel h3{
+    background: linear-gradient(90deg, var(--y2k-blue), var(--y2k-purple), var(--y2k-pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .panel p{ color: color-mix(in srgb, var(--ink) 82%, var(--y2k-purple) 18%); }
+
+  .main{ @apply min-h-[60dvh]; }
+
+  /* Footer — pastel band */
+  .footer{
+    background:
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--surface-1) 72%, var(--y2k-blue) 28%),
+        color-mix(in srgb, var(--surface-1) 78%, var(--y2k-pink) 22%));
+    border-top:1px solid var(--border-1);
+    color: var(--muted);
+    @apply text-center;
+  }
+  .footer-inner{ @apply mx-auto max-w-6xl w-full px-4 py-2.5; }
+}
